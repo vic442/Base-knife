@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract BaseKnife {
+    string public constant toolType = "Utility";
+    
+    // A simple function to 'cut' or split payments (common utility)
+    function splitPayment(address payable _rec1, address payable _rec2) public payable {
+        uint256 half = msg.value / 2;
+        _rec1.transfer(half);
+        _rec2.transfer(address(this).balance);
+    }
+
+    // A 'sharp' check for the current Base network gas price
+    function getGasPrice() public view returns (uint256) {
+        return tx.gasprice;
+    }
+}
